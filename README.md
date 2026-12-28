@@ -35,7 +35,7 @@ Training **tidak** dilakukan di laptop (butuh GPU). Jalankan notebook di Colab:
 
 1. Buka `notebook/Finetune_Slang_Baku_Qwen2_5_v2.ipynb` di [Google Colab](https://colab.research.google.com) (File → Upload notebook).
 2. **Runtime → Change runtime type → T4 GPU**.
-3. Buat token Hugging Face di <https://huggingface.co/settings/tokens> dengan role **Write**. Simpan di Colab **Secrets** (ikon 🔑) dengan nama `HF_TOKEN`, lalu aktifkan *Notebook access*.
+3. Buat token Hugging Face di <https://huggingface.co/settings/tokens> dengan role **Write**. Simpan di Colab **Secrets** (ikon kunci) dengan nama `HF_TOKEN`, lalu aktifkan *Notebook access*.
 4. **Runtime → Run all** (±45–60 menit). Di akhir, model GGUF + `Modelfile` otomatis terunggah ke Hugging Face akun pemilik token, dan `laporan_proyek.zip` (grafik, log, metrik) terunduh.
 
 > Username Hugging Face diambil otomatis dari token. Dengan token akun `faisalwp`, hasil training masuk ke repo `faisalwp/qwen2.5-1.5b-slang-baku-GGUF`, `faisalwp/qwen2.5-1.5b-slang-baku-lora`, dan dataset `faisalwp/slang-baku-id`.
@@ -126,11 +126,13 @@ Browser otomatis terbuka di <http://127.0.0.1:7860>. Di Windows bisa juga **klik
 
 | Tab | Fungsi |
 |---|---|
-| ✍️ Terjemahkan | Ketik kalimat gaul → hasil baku muncul bertahap, waktu respons, tombol salin, contoh kalimat. `Enter` untuk menerjemahkan |
-| ⚖️ Bandingkan Sebelum vs Sesudah | Model dasar vs model fine-tuning berdampingan dengan prompt yang sama. **Dipakai saat demo** |
-| 📄 Terjemahkan File | Unggah `.txt` (satu kalimat per baris) atau `.csv`, hasil bisa diunduh sebagai CSV |
-| 🕘 Riwayat | Daftar terjemahan sesi ini, bisa diekspor ke CSV |
-| ℹ️ Tentang & Status | Informasi model dan cek koneksi Ollama |
+| Teks | Dua panel berdampingan: kalimat gaul di kiri, hasil baku muncul bertahap di kanan, disertai waktu respons, tombol salin, dan contoh kalimat. `Enter` untuk menerjemahkan |
+| Bandingkan | Model dasar dan model fine-tuning berdampingan dengan prompt yang sama. **Dipakai saat demo** |
+| Dokumen | Unggah `.txt` (satu kalimat per baris) atau `.csv`, hasil bisa diunduh sebagai CSV |
+| Riwayat | Daftar terjemahan sesi ini, bisa diekspor ke CSV |
+| Tentang | Informasi model dan cek koneksi Ollama |
+
+Tampilan selalu terang walaupun sistem memakai mode gelap.
 
 Pengaturan lewat environment variable (opsional): `OLLAMA_URL`, `TUNED_MODEL`, `BASE_MODEL`, `PORT`.
 
@@ -163,7 +165,7 @@ Ambil screenshot berikut untuk dokumen tutorial:
 | `'python' is not recognized` | Python belum masuk PATH | Instal ulang Python dan centang *Add python.exe to PATH*, atau pakai `py` sebagai ganti `python` |
 | `running scripts is disabled on this system` | Kebijakan PowerShell | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
 | `ModuleNotFoundError: No module named 'gradio'` | venv belum aktif / library belum terpasang | Aktifkan venv (B3), lalu `pip install -r requirements.txt` |
-| Status aplikasi: **🔴 Ollama tidak aktif** | Server Ollama mati | Buka aplikasi Ollama atau jalankan `ollama serve` di terminal lain, lalu klik **Cek ulang status** |
+| Status aplikasi: titik merah **Ollama tidak aktif** | Server Ollama mati | Buka aplikasi Ollama atau jalankan `ollama serve` di terminal lain, lalu klik **Cek status Ollama** di tab Tentang |
 | `Model slang-baku belum terpasang` | Langkah B4 belum dijalankan / gagal | `python setup_model.py` |
 | `Username Hugging Face belum diisi` | `HF_USERNAME` di `setup_model.py` masih kosong | Isi `HF_USERNAME`, atau pakai `--user <username-hf>` |
 | `Repo ... tidak ditemukan atau masih private` | Repo Hugging Face private | Pemilik repo: Settings → Change visibility → Public |
@@ -178,12 +180,12 @@ Ambil screenshot berikut untuk dokumen tutorial:
 ---
 
 ## Pembagian tugas
-| Anggota | NIM | Peran |
+| Anggota | Peran | Bagian di notebook |
 |---|---|---|
-| (nama) | (NIM) | Data Engineer & Prep Specialist |
-| (nama) | (NIM) | ML/Fine-Tuning Engineer |
-| (nama) | (NIM) | Deployment & Integration Specialist |
-| (nama) | (NIM) | Technical Writer & QA Engineer |
+| Faisal Surya Saputra | Data Engineer & Prep Specialist | Bagian 2 |
+| Faza Farih Riyadi | ML/Fine-Tuning Engineer | Bagian 3 dan 4 |
+| Yudis Akbar | Deployment & Integration Specialist | Bagian 6 dan 7, aplikasi GUI |
+| Danang Setiyoadi | Technical Writer & QA Engineer | Bagian 5, 7.6, 8, 9, unit pengujian, laporan |
 
 ## Sumber data
 - STIF-Indonesia (Wibowo dkk., IALP 2020), lisensi MIT — <https://github.com/haryoa/stif-indonesia>
