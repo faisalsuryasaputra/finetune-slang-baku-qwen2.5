@@ -1,0 +1,10 @@
+kode,kriteria,ambang,nilai,status
+K1,chrF LoRA dan GGUF lebih tinggi dari salin input (kedua test set),> salin input,"STIF: salin 61.03, LoRA 71.88, GGUF 69.66; Kustom: salin 43.64, LoRA 64.69, GGUF 61.2",Lulus
+K2,chrF LoRA lebih tinggi dari model dasar (kedua test set),> model dasar,STIF: 39.79 -> 71.88; Kustom: 40.85 -> 64.69,Lulus
+K3,"Kenaikan chrF signifikan secara statistik (paired bootstrap, 1.000 sampel)","p < 0,05 di semua pasangan",p terbesar 0.000,Lulus
+K4,BLEU STIF setara metode kamus di paper STIF (pembanding kasar),">= 42,11","LoRA 44.72, GGUF 40.93",Belum
+K5,Output wajar (kategori ok) setelah fine-tuning,>= 90% di kedua test set,STIF: 93.0%; Kustom: 89.3%,Belum
+K6,Penurunan chrF akibat kuantisasi GGUF,< 5 poin,STIF: 2.22; Kustom: 3.49,Lulus
+K7,Tidak overfitting: val loss akhir dibanding val loss terbaik,<= 110%,100.0%,Lulus
+K8,Evaluasi manual: rata-rata skor makna sesudah fine-tuning (skala 1-5),>= 4,lembar belum diisi,Belum
+K9,Waktu respons GGUF di laptop (aplikasi GUI),< 2 detik/kalimat,belum diukur (Colab GPU: 0.23 detik),Belum

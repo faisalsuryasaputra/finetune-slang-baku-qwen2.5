@@ -1,0 +1,10 @@
+sistem,BLEU STIF
+PBSMT (paper),49.39
+GPT-2 pralatih (paper),49.28
+LoRA (kita),44.72
+Berbasis kamus (paper),42.11
+GGUF Q4_K_M (kita),40.93
+Tanpa modifikasi (paper),35.32
+Transformer (paper),27.5
+Salin input (data kita),26.46
+Model dasar (kita),9.86

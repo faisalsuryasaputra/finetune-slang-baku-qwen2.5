@@ -1,0 +1,61 @@
+{
+  "hf_username": "faisalwp",
+  "lora_repo_name": "qwen2.5-1.5b-slang-baku-lora",
+  "gguf_repo_name": "qwen2.5-1.5b-slang-baku-GGUF",
+  "push_to_hub": "True",
+  "hf_private": "False",
+  "model_name": "unsloth/Qwen2.5-1.5B-Instruct-bnb-4bit",
+  "max_seq_len": "512",
+  "system_prompt": "Kamu adalah asisten yang mengubah kalimat bahasa gaul atau slang Indonesia menjadi bahasa Indonesia baku sesuai KBBI. Jawab hanya dengan hasilnya.",
+  "instruction": "Ubah kalimat bahasa gaul berikut menjadi bahasa Indonesia baku.",
+  "lora_r": "16",
+  "lora_alpha": "32",
+  "lora_dropout": "0.0",
+  "target_modules": "('q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj')",
+  "epochs": "2",
+  "early_stopping_patience": "4",
+  "learning_rate": "0.0002",
+  "batch_size": "8",
+  "grad_accum": "2",
+  "warmup_steps": "20",
+  "eval_steps": "25",
+  "seed": "42",
+  "custom_val_frac": "0.1",
+  "custom_test_frac": "0.2",
+  "n_eval": "0",
+  "gen_batch_size": "16",
+  "max_new_tokens": "128",
+  "gguf_quant": "q4_k_m",
+  "ollama_model_name": "slang-baku",
+  "work_dir": "/content/slang_project",
+  "train_rows": 2696,
+  "val_rows": 239,
+  "test_rows": 359,
+  "test_custom_rows": 56,
+  "train_minutes": 7.3,
+  "best_eval_loss": 0.5902650952339172,
+  "metrics_before": {
+    "STIF": {
+      "BLEU": 9.86,
+      "chrF": 39.79,
+      "Exact match (%)": 0.28
+    },
+    "Kustom": {
+      "BLEU": 13.82,
+      "chrF": 40.85,
+      "Exact match (%)": 0.0
+    }
+  },
+  "metrics_after": {
+    "STIF": {
+      "BLEU": 44.72,
+      "chrF": 71.88,
+      "Exact match (%)": 2.23
+    },
+    "Kustom": {
+      "BLEU": 39.18,
+      "chrF": 64.69,
+      "Exact match (%)": 0.0
+    }
+  }
+}

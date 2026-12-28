@@ -1,0 +1,14 @@
+unsloth==2026.12.16
+unsloth_zoo==2026.12.13
+torch==2.14.1+cu130
+transformers==5.18.0
+trl==1.20.0
+peft==0.22.0
+bitsandbytes==0.51.0
+datasets==4.8.5
+accelerate==1.16.0
+sacrebleu==2.6.0
+gradio==6.33.1
+huggingface_hub==1.33.0
+scikit-learn==1.6.1
+pandas==2.2.3

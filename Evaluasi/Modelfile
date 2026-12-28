@@ -1,0 +1,17 @@
+FROM ./slang-baku-qwen2.5-1.5b-Q4_K_M.gguf
+
+TEMPLATE """{{ if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}<|im_start|>user
+Ubah kalimat bahasa gaul berikut menjadi bahasa Indonesia baku.
+
+{{ .Prompt }}<|im_end|>
+<|im_start|>assistant
+{{ .Response }}<|im_end|>
+"""
+
+SYSTEM """Kamu adalah asisten yang mengubah kalimat bahasa gaul atau slang Indonesia menjadi bahasa Indonesia baku sesuai KBBI. Jawab hanya dengan hasilnya."""
+
+PARAMETER temperature 0
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"
